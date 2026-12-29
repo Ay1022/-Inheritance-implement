@@ -34,6 +34,11 @@ class Account {
 }
 
 // Write the class CheckingAccount here.
+class CheckingAccount extends Account{
+  override withdraw(amount: number) {
+    return super.withdraw(amount +1 )
+  }
+}
 
 const account = new CheckingAccount();
 account.deposit(100);

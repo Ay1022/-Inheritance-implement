@@ -19,6 +19,25 @@ interface Discount {
 }
 
 // Write the classes NoDiscount, Percent and Fixed here.
+class NoDiscount implements Discount{
+  apply(price: number): number {
+    return price
+
+  }
+}
+class Percent implements Discount{
+  constructor(public precent:number){}
+  apply(price: number): number {
+    return price - price * (this.precent/100)
+  }
+}
+class Fixed implements Discount{
+  constructor(private FixedDiscount:number){}
+  apply(price: number) {
+    if(price < this.FixedDiscount ) return 0;
+    return price - this.FixedDiscount
+  }
+}
 
 function finalPrice(price: number, discount: Discount): number {
   return discount.apply(price);

@@ -17,7 +17,29 @@ interface PaymentMethod {
 }
 
 // Write the classes Card, Cash and Checkout here.
+class Card implements PaymentMethod{
+  name= "card";
+  constructor(public lastDigit:string){}
+  pay(amount: number): string {
+    return `Paid ${amount} by ${this.name} *${this.lastDigit}`
+  } 
+}
+class Cash implements PaymentMethod{
+  name= "cash";
+  pay(amount: number): string {
+    return `Paid ${amount} in ${this.name}`
+  } 
+}
 
+class Checkout {
+  constructor(private PaymentMethod:PaymentMethod ){}
+  
+  buy(prices : number[]){
+    const total = prices.reduce((sum, price)=> sum + price , 0)
+    return this.PaymentMethod.pay(total)
+  }
+
+}
 const card = new Checkout(new Card("1234"));
 const cash = new Checkout(new Cash());
 
